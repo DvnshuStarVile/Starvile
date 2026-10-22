@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5e8e5">
+  <meta name="description" content="Manage your StarVile profile and personal StarVile ID.">
+  <title>My Profile — StarVile</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-star">✳</span>
+      <span>StarVile</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="register.html">Join StarVile</a>
+      <a href="registry.html">StarVile Directory</a>
+      <a href="social.html">The Constellation</a>
+      <a class="active" href="profile.html" aria-current="page">My Profile</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-heading">
+      <p class="eyebrow">✦ YOUR PLACE AMONG THE STARS ✦</p>
+      <h1>Your little<br><em>corner of StarVile.</em></h1>
+      <p>Manage your details and keep your personal StarVile ID.</p>
+    </div>
+
+    <section id="profileArea">
+      <div class="panel">
+        <p class="eyebrow">YOUR STARVILE PROFILE</p>
+        <h2 style="font-size:30px">Your details</h2>
+
+        <p class="muted">
+          StarVile ID: <strong id="profileCitizenId">Loading…</strong>
+        </p>
+        <p class="muted">
+          Account status: <strong id="profileStatus">Loading…</strong>
+        </p>
+
+        <div id="profileMessage" class="status-message"
+          role="status" aria-live="polite"></div>
+      </div>
+
+      <section id="createdCardSection" class="hidden">
+        <div class="page-heading" style="margin-top:35px">
+          <p class="eyebrow">✦ YOUR PERSONAL KEEPSAKE ✦</p>
+          <h2>Your StarVile ID</h2>
+          <p>A little piece of StarVile, made just for you.</p>
+        </div>
+
+        <div id="citizenCard" class="sv-id-card">
+          <div class="sv-id-border">
+
+            <div class="sv-id-heading">StarVile ID</div>
+
+            <div class="sv-id-content">
+              <div class="sv-id-photo" id="cardPhoto">
+                <span class="sv-photo-placeholder">YOUR PORTRAIT</span>
+              </div>
+
+              <div class="sv-id-details">
+                <p class="sv-id-label">THIS CARD BELONGS TO</p>
+                <h2 id="cardName" class="sv-id-name">Your Name</h2>
+
+                <div class="sv-id-field">
+                  <span>STARVILE ID</span>
+                  <strong id="cardId">Loading…</strong>
+                </div>
+
+                <div class="sv-id-field">
+                  <span>HOME CITY</span>
+                  <strong id="cardCity">Loading…</strong>
+                </div>
+
+                <div class="sv-id-field">
+                  <span>SOCIAL USERNAME</span>
+                  <strong id="cardSocial">Loading…</strong>
+                </div>
+
+                <div class="sv-id-seal">✳ STARVILE ✳</div>
+              </div>
+            </div>
+
+            <div class="sv-id-footer">
+              A LITTLE PLACE AMONG THE STARS
+            </div>
+
+          </div>
+        </div>
+
+        <div class="hero-actions no-print"
+          style="justify-content:center; margin-top:24px">
+          <button class="button button-primary"
+            id="downloadCardButton" type="button">
+            Download StarVile ID ↓
+          </button>
+
+          <button class="button button-secondary"
+            id="logoutButton" type="button">
+            Log out
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:35px">
+        <p class="eyebrow">KEEP YOUR PROFILE CURRENT</p>
+        <h2 style="font-size:32px">Edit your details</h2>
+
+        <p class="muted">
+          Your permanent StarVile ID will not change if you change your
+          home city. The contact email here does not change your login email.
+        </p>
+
+        <form id="editProfileForm">
+          <div class="form-grid">
+            <div class="field full-width">
+              <label for="editDisplayName">Display name</label>
+              <input id="editDisplayName" maxlength="70" required>
+            </div>
+
+            <div class="field full-width">
+              <label for="editSocialUsername">Social username</label>
+              <input id="editSocialUsername" maxlength="100" required>
+            </div>
+
+            <div class="field">
+              <label for="editHomeCity">Home city</label>
+              <select id="editHomeCity" required>
+                <option value="CIV">Civitas</option>
+                <option value="LYR">Lyra</option>
+                <option value="VES">Vesper</option>
+                <option value="SOL">Solace</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="editEmail">Contact email</label>
+              <input id="editEmail" type="email">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button-primary"
+              id="saveProfileButton" type="submit">
+              Save changes
+            </button>
+          </div>
+        </form>
+
+        <div class="divider" style="margin:30px 0"></div>
+
+        <h2 style="font-size:28px">Update portrait</h2>
+        <p class="muted">Your portrait appears on your StarVile ID.</p>
+
+        <form id="portraitUploadForm">
+          <div class="field">
+            <label for="profilePortrait">Choose a new portrait</label>
+            <input id="profilePortrait" type="file"
+              accept="image/png,image/jpeg,image/webp" required>
+            <small>PNG, JPG, JPEG or WEBP. Maximum 5 MB.</small>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button-secondary" type="submit">
+              Upload portrait
+            </button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>✳ StarVile</span>
+    <span>A little place among the stars.</span>
+  </footer>
+
+  <style>
+    /* VINTAGE STARVILE ID CARD */
+
+    .sv-id-card {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      aspect-ratio: 3 / 2;
+      margin: 0 auto;
+      padding: 2.2%;
+      overflow: hidden;
+      color: #241419;
+      background-color: #f2dfdf;
+      background-image: url("starvile-card-bg.png");
+      background-position: center;
+      background-size: cover;
+      box-shadow: 0 12px 34px rgba(65, 28, 40, 0.16);
+      font-family: "Times New Roman", serif;
+    }
+
+    .sv-id-border {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      padding: 2.5%;
+      border: 2px solid rgba(92, 49, 60, 0.66);
+      outline: 1px solid rgba(92, 49, 60, 0.4);
+      outline-offset: -7px;
+      background: rgba(255, 246, 243, 0.12);
+    }
+
+    /* MAIN HEADING */
+    .sv-id-heading {
+      flex: 0 0 auto;
+      margin: 0 0 1.2%;
+      font-family: "Times New Roman", Times, serif;
+      font-size: clamp(34px, 5.8vw, 76px);
+      font-weight: normal;
+      line-height: 1.08;
+      letter-spacing: -1px;
+      overflow-wrap: anywhere;
+    }
+
+    .sv-id-content {
+      display: grid;
+      grid-template-columns: 43% minmax(0, 1fr);
+      gap: 3%;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* PORTRAIT */
+    .sv-id-photo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      border: 3px solid rgba(49, 35, 37, 0.75);
+      background: rgba(255, 250, 246, 0.7);
+    }
+
+    .sv-id-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sv-photo-placeholder {
+      padding: 10px;
+      text-align: center;
+      font-size: clamp(12px, 1.8vw, 22px);
+    }
+
+    /* RIGHT-HAND DETAILS */
+    .sv-id-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      gap: 3%;
+    }
+
+    /* FIELD LABELS: BOLD */
+    .sv-id-label,
+    .sv-id-field span {
+      display: block;
+      margin: 0 0 5px;
+      color: #79535c;
+      font-family: Arial, sans-serif;
+      font-size: clamp(9px, 1.1vw, 13px);
+      font-weight: bold;
+      letter-spacing: 1.2px;
+    }
+
+    /* MEMBER NAME: LARGER AND BOLD */
+    .sv-id-name {
+      margin: 0 0 5%;
+      font-size: clamp(24px, 3.5vw, 44px);
+      font-weight: bold;
+      line-height: 1.08;
+      overflow-wrap: anywhere;
+    }
+
+    /* ID, CITY, USERNAME VALUES: LARGER */
+    .sv-id-field {
+      min-width: 0;
+      margin-bottom: 2%;
+    }
+
+    .sv-id-field strong {
+      display: block;
+      font-size: clamp(15px, 1.9vw, 23px);
+      font-weight: normal;
+      overflow-wrap: anywhere;
+    }
+
+    /* DECORATIVE SEAL */
+    .sv-id-seal {
+      align-self: flex-end;
+      margin-top: auto;
+      padding: 4px 8px;
+      border: 1px solid rgba(102, 55, 68, 0.65);
+      border-radius: 50%;
+      color: #784655;
+      font-size: clamp(8px, 1.2vw, 14px);
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    /* BOTTOM TAGLINE */
+    .sv-id-footer {
+      flex: 0 0 auto;
+      margin-top: 1.4%;
+      color: #79535c;
+      font-family: Arial, sans-serif;
+      font-size: clamp(8px, 1.1vw, 13px);
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-align: center;
+    }
+
+    /* MOBILE LAYOUT */
+    @media (max-width: 520px) {
+      .sv-id-card {
+        aspect-ratio: 0.78;
+        padding: 3%;
+      }
+
+      .sv-id-border {
+        padding: 4%;
+      }
+
+      .sv-id-heading {
+        font-size: clamp(27px, 8vw, 42px);
+        margin-bottom: 5%;
+      }
+
+      .sv-id-content {
+        grid-template-columns: 1fr;
+        grid-template-rows: 48% minmax(0, 1fr);
+        gap: 4%;
+      }
+
+      .sv-id-photo {
+        width: 100%;
+        max-width: 210px;
+        justify-self: center;
+      }
+
+      .sv-id-details {
+        gap: 2%;
+      }
+
+      .sv-id-label,
+      .sv-id-field span {
+        font-size: 8px;
+      }
+
+      .sv-id-name {
+        font-size: clamp(18px, 5vw, 27px);
+        margin-bottom: 2%;
+      }
+
+      .sv-id-field strong {
+        font-size: clamp(11px, 3vw, 15px);
+      }
+
+      .sv-id-seal {
+        font-size: 9px;
+      }
+
+      .sv-id-footer {
+        font-size: 7px;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .site-footer,
+      .page-heading,
+      .panel,
+      .no-print {
+        display: none !important;
+      }
+
+      .sv-id-card {
+        box-shadow: none;
+      }
+    }
+  </style>
+</body>
+</html>

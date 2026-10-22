@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>The Constellation | StarVile</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .confession-page {
+      width: min(760px, 92%);
+      margin: 40px auto;
+    }
+
+    .confession-panel {
+      padding: 24px;
+      margin: 24px 0;
+      border: 1px solid #d8b5bd;
+      border-radius: 14px;
+      background: rgba(255, 245, 245, 0.7);
+    }
+
+    .confession-panel textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 120px;
+      padding: 14px;
+      resize: vertical;
+      font: inherit;
+      border: 1px solid #c9a2ac;
+      border-radius: 8px;
+      background: #fffafa;
+    }
+
+    .confession-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .confession-post {
+      padding: 18px;
+      margin: 16px 0;
+      border: 1px solid #e1c6cc;
+      border-radius: 12px;
+      background: #fffafa;
+      overflow-wrap: anywhere;
+    }
+
+    .confession-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .confession-body {
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+
+    .confession-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .confession-actions button,
+    #confessionSubmit {
+      cursor: pointer;
+    }
+
+    #confessionMessage {
+      margin-top: 12px;
+    }
+
+    .confession-muted {
+      opacity: 0.75;
+      font-size: 0.9rem;
+    }
+
+    .confession-empty {
+      text-align: center;
+      padding: 28px 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav>
+      <a href="index.html">StarVile</a>
+      <a href="profile.html">My Citizen Card</a>
+      <a href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main class="confession-page">
+    <p class="eyebrow">THE CITIZEN VOICE</p>
+    <h1>The Constellation</h1>
+    <p>
+      Thoughts, secrets, little victories, and words left unsaid.
+      This is your space to speak.
+    </p>
+
+    <section class="confession-panel" aria-labelledby="writeHeading">
+      <h2 id="writeHeading">Add your star</h2>
+
+      <form id="confessionForm">
+        <label for="confessionBody">What's on your mind?</label>
+
+        <textarea
+          id="confessionBody"
+          name="body"
+          maxlength="280"
+          placeholder="Write something..."
+          required
+        ></textarea>
+
+        <div class="confession-options">
+          <span id="characterCount" class="confession-muted">
+            0 / 280
+          </span>
+
+          <label>
+            <input type="checkbox" id="confessionAnonymous">
+            Post anonymously
+          </label>
+        </div>
+
+        <button type="submit" id="confessionSubmit">
+         Cast your star ✦
+        </button>
+
+        <p id="confessionMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="feedHeading">
+      <h2 id="feedHeading">Stars in the Constellation</h2>
+      <p class="confession-muted">
+        Anonymous posts hide the author's username from other citizens.
+      </p>
+
+      <div id="confessionFeed" aria-live="polite">
+        <p class="confession-empty">Loading confessions...</p>
+      </div>
+
+      <button type="button" id="loadMoreConfessions" class="hidden">
+        Load more
+      </button>
+    </section>
+
+    <p class="confession-muted">
+      Please respect other citizens. Do not share private information
+      about yourself or someone else.
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

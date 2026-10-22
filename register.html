@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5e8e5">
+  <meta name="description" content="Find your place in StarVile. Create your account and choose your home city.">
+  <title>Join StarVile — Find Your Place</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-star">✳</span>
+      <span>StarVile</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a class="active" href="register.html" aria-current="page">Join StarVile</a>
+      <a href="registry.html">StarVile Directory</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-heading">
+      <p class="eyebrow">✦ YOUR STORY BEGINS HERE ✦</p>
+      <h1>Find your place<br><em>among the stars.</em></h1>
+      <p>
+        Create your StarVile account, choose your home city,
+        and begin your own story beneath the same sky.
+      </p>
+    </div>
+
+    <form class="form-card" id="citizenForm">
+      <div class="form-grid">
+        <div class="field full-width">
+          <label for="displayName">Display name *</label>
+          <input
+            id="displayName"
+            name="displayName"
+            type="text"
+            maxlength="70"
+            autocomplete="nickname"
+            required
+          >
+        </div>
+
+        <div class="field full-width">
+          <label for="socialUsername">Social username *</label>
+          <input
+            id="socialUsername"
+            name="socialUsername"
+            type="text"
+            maxlength="100"
+            placeholder="@yourusername"
+            required
+          >
+          <small>Your username helps others recognise you around StarVile.</small>
+        </div>
+
+        <div class="field">
+          <label for="homeCity">Choose your home city *</label>
+          <select id="homeCity" name="homeCity" required>
+            <option value="">Choose your city</option>
+            <option value="CIV">Civitas</option>
+            <option value="LYR">Lyra</option>
+            <option value="VES">Vesper</option>
+            <option value="SOL">Solace</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address *</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="field full-width">
+          <label for="password">Create a password *</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          >
+          <small>Use at least 8 characters.</small>
+        </div>
+
+        <div class="field full-width">
+          <label for="portrait">Profile portrait (optional)</label>
+          <input
+            id="portrait"
+            name="portrait"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+          >
+          <small>
+            PNG, JPG, JPEG or WEBP. Maximum 5 MB.
+            You can add your portrait later.
+          </small>
+        </div>
+      </div>
+
+      <p class="form-note">
+        Please verify your email address before signing in.
+      </p>
+
+      <div class="form-actions">
+        <button class="button button-primary" type="submit" id="submitButton">
+          Join StarVile ↗
+        </button>
+
+        <a class="button button-secondary" href="login.html">
+          Already have an account?
+        </a>
+      </div>
+
+      <div
+        id="formMessage"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+      ></div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <span>✳ StarVile</span>
+    <span>A little place among the stars.</span>
+  </footer>
+</body>
+</html>

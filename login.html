@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5e8e5">
+  <meta name="description" content="Sign in to your StarVile account.">
+  <title>Login — StarVile</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-star">✳</span>
+      <span>StarVile</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="register.html">Join StarVile</a>
+      <a href="registry.html">StarVile Directory</a>
+      <a class="active" href="login.html" aria-current="page">Login</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-heading">
+      <p class="eyebrow">✦ WELCOME BACK ✦</p>
+      <h1>Find your way<br><em>back to the stars.</em></h1>
+      <p>
+        Sign in to access your StarVile profile
+        and return to your corner of the constellation.
+      </p>
+    </div>
+
+    <form class="form-card" id="loginForm">
+      <div class="form-grid">
+        <div class="field full-width">
+          <label for="loginEmail">Email address</label>
+          <input
+            id="loginEmail"
+            type="email"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="field full-width">
+          <label for="loginPassword">Password</label>
+          <input
+            id="loginPassword"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          class="button button-primary"
+          id="loginButton"
+          type="submit"
+        >
+          Log in ↗
+        </button>
+
+        <button type="button" id="forgotPasswordButton">
+          Forgot password?
+        </button>
+
+        <a class="button button-secondary" href="register.html">
+          Find your place
+        </a>
+      </div>
+
+      <div
+        id="loginMessage"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+      ></div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <span>✳ StarVile</span>
+    <span>A little place among the stars.</span>
+  </footer>
+</body>
+</html>
