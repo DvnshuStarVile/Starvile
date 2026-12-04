@@ -1274,3 +1274,411 @@ h2 {
     color: white;
     cursor: pointer;
 }
+
+
+/* =====================================
+   CONSTELLATION WALL — COMPACT COMPOSER
+===================================== */
+
+.composer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 28px 0 18px;
+}
+
+.composer-toolbar h2 {
+  margin: 0 0 5px;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.composer-toolbar p {
+  margin: 0;
+}
+
+.composer-toggle {
+  flex-shrink: 0;
+  padding: 11px 17px;
+  border: 1px solid var(--burgundy);
+  background: var(--burgundy);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.composer-toggle:hover {
+  background: var(--burgundy-dark);
+  transform: translateY(-2px);
+}
+
+.composer-toggle span {
+  margin-right: 5px;
+  font-size: 17px;
+}
+
+.composer-panel[hidden] {
+  display: none !important;
+}
+
+.composer-panel {
+  margin: 0 0 30px;
+  animation: composer-appear .2s ease;
+}
+
+.composer-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.composer-panel-heading h2 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.composer-close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--burgundy);
+  font-size: 24px;
+}
+
+.composer-close:hover {
+  background: var(--pink-light);
+}
+
+.composer-panel textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  resize: vertical;
+  font: inherit;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+}
+
+@keyframes composer-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .composer-toolbar {
+    align-items: flex-start;
+  }
+
+  .composer-toggle {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+}
+/* ========== NEW CITIZEN CARD (sv-id-card) ========== */
+
+.sv-id-card {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(100, 44, 60, 0.12);
+  overflow: hidden;
+}
+
+.sv-id-border {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 24px 18px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(217, 165, 174, 0.12), transparent 50%),
+    var(--white);
+}
+
+/* City accent variants */
+.sv-id-card.city-civ .sv-id-border {
+  border-color: #d9a5ae;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(217, 165, 174, 0.18), transparent 55%),
+    var(--white);
+}
+.sv-id-card.city-lyr .sv-id-border {
+  border-color: #c4a4d4;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(196, 164, 212, 0.18), transparent 55%),
+    var(--white);
+}
+.sv-id-card.city-ves .sv-id-border {
+  border-color: #9b8ec4;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(155, 142, 196, 0.18), transparent 55%),
+    var(--white);
+}
+.sv-id-card.city-sol .sv-id-border {
+  border-color: #b8c9a8;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(184, 201, 168, 0.18), transparent 55%),
+    var(--white);
+}
+
+.sv-id-heading {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.sv-id-content {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+/* Portrait */
+.sv-id-photo {
+  width: 130px;
+  height: 150px;
+  border-radius: 12px;
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.sv-id-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sv-photo-placeholder {
+  font-size: 28px;
+  color: var(--pink);
+  opacity: 0.7;
+}
+
+/* Details */
+.sv-id-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sv-id-label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.sv-id-name {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--burgundy-dark);
+  margin: 0 0 12px 0;
+  line-height: 1.15;
+}
+
+.sv-id-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sv-id-field {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sv-id-field span {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sv-id-field strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Seal */
+.sv-id-seal {
+  margin-top: auto;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--pink);
+  font-family: var(--serif);
+}
+
+/* Footer */
+.sv-id-footer {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .sv-id-content {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .sv-id-photo {
+    width: 120px;
+    height: 140px;
+  }
+
+  .sv-id-details {
+    align-items: center;
+  }
+
+  .sv-id-meta {
+    width: 100%;
+  }
+
+  .sv-id-field {
+    align-items: center;
+  }
+}
+/* ==========================================
+   STARVILE — PORTRAIT EDITOR
+========================================== */
+
+.portrait-editor {
+  margin-top: 28px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: rgba(239, 223, 218, 0.35);
+}
+
+.portrait-editor-heading {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.portrait-editor-heading h3 {
+  margin-bottom: 6px;
+  color: var(--burgundy);
+  font-size: 28px;
+}
+
+.portrait-editor-heading p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Crop area */
+
+.portrait-crop-stage {
+  width: 100%;
+  max-width: 440px;
+  height: 360px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #ead8d7;
+}
+
+.portrait-crop-stage img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Cropper square selection */
+
+.portrait-crop-stage .cropper-view-box {
+  outline: 2px solid #fffaf6;
+  outline-color: rgba(255, 250, 246, 0.9);
+}
+
+.portrait-crop-stage .cropper-line,
+.portrait-crop-stage .cropper-point {
+  background-color: var(--burgundy);
+}
+
+.portrait-crop-stage .cropper-face {
+  background-color: transparent;
+}
+
+/* Controls */
+
+.portrait-editor-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.portrait-editor-controls .button {
+  min-height: 40px;
+  padding: 9px 14px;
+  font-size: 11px;
+}
+
+/* Disabled buttons */
+
+#savePortraitButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#cancelPortraitButton[hidden] {
+  display: none !important;
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+
+  .portrait-editor {
+    padding: 14px;
+  }
+
+  .portrait-crop-stage {
+    height: 300px;
+  }
+
+  .portrait-editor-controls {
+    gap: 7px;
+  }
+
+  .portrait-editor-controls .button {
+    flex: 1 1 40%;
+  }
+
+}

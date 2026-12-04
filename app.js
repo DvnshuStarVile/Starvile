@@ -262,15 +262,31 @@ function setText(id, value) {
 }
 
 function renderCitizenCard(profile) {
-  setText("cardName", profile.display_name);
+  // Safety check
+  if (!profile) {
+    console.warn("renderCitizenCard called with no profile");
+    return;
+  }
+
+  // Update text fields
+  setText("cardName", profile.display_name || "Unknown");
   setText("cardId", profile.citizen_id || "Pending");
   setText("cardCity", cityName(profile.home_city));
-  setText("cardSocial", profile.social_username);
+  setText("cardSocial", profile.social_username || "—");
 
+  // Add city class for accent colors (optional but nice)
+  const card = document.getElementById("citizenCard");
+  if (card) {
+    card.classList.remove("city-civ", "city-lyr", "city-ves", "city-sol");
+    if (profile.home_city) {
+      card.classList.add("city-" + profile.home_city.toLowerCase());
+    }
+  }
+
+  // Handle portrait
   const photoBox = document.getElementById("cardPhoto");
-
   if (photoBox) {
-    photoBox.replaceChildren();
+    photoBox.replaceChildren(); // clear previous content
 
     if (profile.portrait_url) {
       const image = document.createElement("img");
@@ -278,12 +294,18 @@ function renderCitizenCard(profile) {
       image.alt = "Citizen portrait";
       photoBox.appendChild(image);
     } else {
-      photoBox.textContent = "PORTRAIT NOT UPLOADED";
+      const placeholder = document.createElement("span");
+      placeholder.className = "sv-photo-placeholder";
+      placeholder.textContent = "✦";
+      photoBox.appendChild(placeholder);
     }
   }
 
+  // Show the card section
   const section = document.getElementById("createdCardSection");
-  if (section) section.classList.remove("hidden");
+  if (section) {
+    section.classList.remove("hidden");
+  }
 }
 
 async function loadProfile() {
@@ -428,46 +450,319 @@ function setupProfileEditing() {
 /* ------------------------------------------
    PORTRAIT UPLOAD
 ------------------------------------------ */
-
 function setupPortraitUpload() {
   const form = document.getElementById("portraitUploadForm");
+
   if (!form) return;
+
+  const fileInput = document.getElementById("profilePortrait");
+  const editor = document.getElementById("portraitEditor");
+  const image = document.getElementById("portraitCropImage");
+
+  const saveButton = document.getElementById("savePortraitButton");
+  const cancelButton = document.getElementById("cancelPortraitButton");
 
   const message = document.getElementById("profileMessage");
 
+  const zoomInButton = document.getElementById("zoomPortraitIn");
+  const zoomOutButton = document.getElementById("zoomPortraitOut");
+
+  const rotateLeftButton = document.getElementById("rotatePortraitLeft");
+  const rotateRightButton = document.getElementById("rotatePortraitRight");
+
+  const resetButton = document.getElementById("resetPortraitCrop");
+
+  let cropper = null;
+  let currentObjectURL = null;
+
+  /* ------------------------------------------
+     CLEAN UP EDITOR
+  ------------------------------------------ */
+
+  function closeEditor() {
+    if (cropper) {
+      cropper.destroy();
+      cropper = null;
+    }
+
+    if (currentObjectURL) {
+      URL.revokeObjectURL(currentObjectURL);
+      currentObjectURL = null;
+    }
+
+    image.removeAttribute("src");
+
+    editor.classList.add("hidden");
+
+    saveButton.disabled = true;
+    cancelButton.hidden = true;
+
+    fileInput.value = "";
+  }
+
+  /* ------------------------------------------
+     SELECT IMAGE
+  ------------------------------------------ */
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0];
+
+    if (!file) return;
+
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      showMessage(
+        message,
+        "Use a PNG, JPG, JPEG, or WEBP image.",
+        "error"
+      );
+
+      fileInput.value = "";
+      return;
+    }
+
+    if (file.size > MAX_PORTRAIT_SIZE) {
+      showMessage(
+        message,
+        "Your portrait must be 5 MB or smaller.",
+        "error"
+      );
+
+      fileInput.value = "";
+      return;
+    }
+
+    if (typeof Cropper === "undefined") {
+      showMessage(
+        message,
+        "The portrait editor could not load. Please refresh the page.",
+        "error"
+      );
+
+      fileInput.value = "";
+      return;
+    }
+
+    if (cropper) {
+      cropper.destroy();
+      cropper = null;
+    }
+
+    if (currentObjectURL) {
+      URL.revokeObjectURL(currentObjectURL);
+    }
+
+    currentObjectURL = URL.createObjectURL(file);
+
+    saveButton.disabled = true;
+    cancelButton.hidden = false;
+
+    editor.classList.remove("hidden");
+
+    image.onload = () => {
+      cropper = new Cropper(image, {
+        aspectRatio: 1,
+
+        viewMode: 1,
+
+        dragMode: "move",
+
+        autoCropArea: 0.85,
+
+        responsive: true,
+
+        restore: false,
+
+        guides: true,
+
+        center: true,
+
+        highlight: false,
+
+        background: false,
+
+        movable: true,
+
+        zoomable: true,
+
+        zoomOnTouch: true,
+
+        zoomOnWheel: true,
+
+        rotatable: true,
+
+        scalable: false,
+
+        cropBoxMovable: true,
+
+        cropBoxResizable: true,
+
+        toggleDragModeOnDblclick: false,
+
+        ready() {
+          saveButton.disabled = false;
+
+          showMessage(
+            message,
+            "Portrait ready! Adjust it and save when you're happy with the framing.",
+            "success"
+          );
+        }
+      });
+    };
+
+    image.onerror = () => {
+      showMessage(
+        message,
+        "This image could not be opened. Try another image.",
+        "error"
+      );
+
+      closeEditor();
+    };
+
+    image.src = currentObjectURL;
+  });
+
+  /* ------------------------------------------
+     ZOOM CONTROLS
+  ------------------------------------------ */
+
+  zoomInButton.addEventListener("click", () => {
+    if (cropper) {
+      cropper.zoom(0.1);
+    }
+  });
+
+  zoomOutButton.addEventListener("click", () => {
+    if (cropper) {
+      cropper.zoom(-0.1);
+    }
+  });
+
+  /* ------------------------------------------
+     ROTATION CONTROLS
+  ------------------------------------------ */
+
+  rotateLeftButton.addEventListener("click", () => {
+    if (cropper) {
+      cropper.rotate(-90);
+    }
+  });
+
+  rotateRightButton.addEventListener("click", () => {
+    if (cropper) {
+      cropper.rotate(90);
+    }
+  });
+
+  /* ------------------------------------------
+     RESET
+  ------------------------------------------ */
+
+  resetButton.addEventListener("click", () => {
+    if (cropper) {
+      cropper.reset();
+    }
+  });
+
+  /* ------------------------------------------
+     CANCEL
+  ------------------------------------------ */
+
+  cancelButton.addEventListener("click", () => {
+    closeEditor();
+
+    showMessage(
+      message,
+      "Portrait editing cancelled.",
+      ""
+    );
+  });
+
+  /* ------------------------------------------
+     SAVE CROPPED PORTRAIT
+  ------------------------------------------ */
+
   form.addEventListener("submit", async event => {
     event.preventDefault();
+
+    if (!cropper) {
+      showMessage(
+        message,
+        "Choose and adjust a portrait first.",
+        "error"
+      );
+
+      return;
+    }
+
+    if (saveButton.disabled) return;
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving portrait...";
 
     try {
       const client = getClient();
       const user = await getCurrentUser();
 
-      if (!user) throw new Error("Please log in again.");
-
-      const file = document.getElementById("profilePortrait").files[0];
-      if (!file) throw new Error("Choose a portrait first.");
-
-      if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-        throw new Error("Use a PNG, JPG, JPEG, or WEBP image.");
+      if (!user) {
+        throw new Error("Please log in again.");
       }
 
-      if (file.size > MAX_PORTRAIT_SIZE) {
-        throw new Error("Your portrait must be 5 MB or smaller.");
+      /*
+        Generate a square 512 x 512 image
+        using the crop selected by the user.
+      */
+
+      const canvas = cropper.getCroppedCanvas({
+        width: 512,
+        height: 512,
+
+        imageSmoothingEnabled: true,
+        imageSmoothingQuality: "high"
+      });
+
+      if (!canvas) {
+        throw new Error("Could not generate the cropped portrait.");
       }
 
-      const extension = file.type === "image/png" ? "png"
-        : file.type === "image/webp" ? "webp" : "jpg";
+      /*
+        Convert the crop into a JPEG Blob.
+      */
 
-      const path = user.id + "/portrait." + extension;
+      const croppedBlob = await new Promise((resolve, reject) => {
+        canvas.toBlob(
+          blob => {
+            if (blob) {
+              resolve(blob);
+            } else {
+              reject(new Error("Could not process the portrait."));
+            }
+          },
+          "image/jpeg",
+          0.92
+        );
+      });
+
+      /*
+        Always upload the final cropped image.
+        The original photo is never uploaded here.
+      */
+
+      const path = user.id + "/portrait.jpg";
 
       const { error: uploadError } = await client.storage
         .from("citizen-portraits")
-        .upload(path, file, {
+        .upload(path, croppedBlob, {
           upsert: true,
-          contentType: file.type
+          contentType: "image/jpeg"
         });
 
       if (uploadError) throw uploadError;
+
+      /*
+        Save the new portrait path in the profile.
+      */
 
       const { error: updateError } = await client
         .from("citizen_profiles")
@@ -479,15 +774,33 @@ function setupPortraitUpload() {
 
       if (updateError) throw updateError;
 
-      showMessage(message, "Portrait uploaded successfully.", "success");
+      closeEditor();
+
+      saveButton.textContent = "Save portrait";
+
+      showMessage(
+        message,
+        "Your StarVile portrait has been updated successfully!",
+        "success"
+      );
+
+      /*
+        Reload the profile and refresh the ID card.
+      */
+
       await loadProfile();
+
     } catch (error) {
       showMessage(
         message,
         formatError(error) +
-          " If the bucket or storage policies are not configured yet, we need to set them up in Supabase first.",
+          " Check your Supabase Storage bucket and upload policies if the upload fails.",
         "error"
       );
+
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "Save portrait";
     }
   });
 }
@@ -672,6 +985,32 @@ function setupConfessionWall() {
   const feed = document.getElementById("confessionFeed");
   const message = document.getElementById("confessionMessage");
   const submitButton = document.getElementById("confessionSubmit");
+  
+  const composerPanel = document.getElementById("composerPanel");
+  const toggleComposer = document.getElementById("toggleComposer");
+  const closeComposer = document.getElementById("closeComposer");
+
+  function setComposerOpen(open) {
+    if (!composerPanel || !toggleComposer) return;
+
+    composerPanel.hidden = !open;
+    toggleComposer.setAttribute("aria-expanded", String(open));
+
+    if (open) {
+      bodyInput.focus();
+    } else {
+      toggleComposer.focus();
+    }
+  }
+
+  toggleComposer?.addEventListener("click", () => {
+    setComposerOpen(composerPanel.hidden);
+  });
+
+  closeComposer?.addEventListener("click", () => {
+    setComposerOpen(false);
+  });
+
   const client = getClient();
 
   const constellationSymbols = ["✧", "✦", "⋆", "✳", "☾", "✴", "⋇"];

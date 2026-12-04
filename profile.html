@@ -7,10 +7,24 @@
   <meta name="theme-color" content="#f5e8e5">
   <meta name="description" content="Manage your StarVile profile and personal StarVile ID.">
   <title>My Profile — StarVile</title>
+
   <link rel="stylesheet" href="style.css">
 
+  <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <!-- Card PNG Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- Portrait Cropper -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css"
+  >
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+
+  <!-- StarVile -->
   <script src="supabase.js"></script>
   <script src="app.js" defer></script>
 </head>
@@ -63,44 +77,48 @@
         </div>
 
         <div id="citizenCard" class="sv-id-card">
-          <div class="sv-id-border">
+  <div class="sv-id-border">
 
-            <div class="sv-id-heading">StarVile ID</div>
+    <div class="sv-id-heading">StarVile ID</div>
 
-            <div class="sv-id-content">
-              <div class="sv-id-photo" id="cardPhoto">
-                <span class="sv-photo-placeholder">YOUR PORTRAIT</span>
-              </div>
+    <div class="sv-id-content">
+      <!-- Portrait -->
+      <div class="sv-id-photo" id="cardPhoto">
+        <span class="sv-photo-placeholder">✦</span>
+      </div>
 
-              <div class="sv-id-details">
-                <p class="sv-id-label">THIS CARD BELONGS TO</p>
-                <h2 id="cardName" class="sv-id-name">Your Name</h2>
+      <!-- Details -->
+      <div class="sv-id-details">
+        <p class="sv-id-label">Citizen</p>
+        <h2 id="cardName" class="sv-id-name">Your Name</h2>
 
-                <div class="sv-id-field">
-                  <span>STARVILE ID</span>
-                  <strong id="cardId">Loading…</strong>
-                </div>
+        <div class="sv-id-meta">
+          <div class="sv-id-field">
+            <span>Home City</span>
+            <strong id="cardCity">—</strong>
+          </div>
 
-                <div class="sv-id-field">
-                  <span>HOME CITY</span>
-                  <strong id="cardCity">Loading…</strong>
-                </div>
+          <div class="sv-id-field">
+            <span>StarVile ID</span>
+            <strong id="cardId">—</strong>
+          </div>
 
-                <div class="sv-id-field">
-                  <span>SOCIAL USERNAME</span>
-                  <strong id="cardSocial">Loading…</strong>
-                </div>
-
-                <div class="sv-id-seal">✳ STARVILE ✳</div>
-              </div>
-            </div>
-
-            <div class="sv-id-footer">
-              A LITTLE PLACE AMONG THE STARS
-            </div>
-
+          <div class="sv-id-field">
+            <span>Social</span>
+            <strong id="cardSocial">—</strong>
           </div>
         </div>
+
+        <div class="sv-id-seal">✳ STARVILE ✳</div>
+      </div>
+    </div>
+
+    <div class="sv-id-footer">
+      A little place among the stars
+    </div>
+
+  </div>
+</div>
 
         <div class="hero-actions no-print"
           style="justify-content:center; margin-top:24px">
@@ -167,19 +185,105 @@
         <p class="muted">Your portrait appears on your StarVile ID.</p>
 
         <form id="portraitUploadForm">
-          <div class="field">
-            <label for="profilePortrait">Choose a new portrait</label>
-            <input id="profilePortrait" type="file"
-              accept="image/png,image/jpeg,image/webp" required>
-            <small>PNG, JPG, JPEG or WEBP. Maximum 5 MB.</small>
-          </div>
 
-          <div class="form-actions">
-            <button class="button button-secondary" type="submit">
-              Upload portrait
-            </button>
-          </div>
-        </form>
+  <div class="field">
+    <label for="profilePortrait">Choose a new portrait</label>
+
+    <input
+      id="profilePortrait"
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+      required
+    >
+
+    <small>PNG, JPG, JPEG or WEBP. Maximum 5 MB.</small>
+  </div>
+
+  <!-- PORTRAIT EDITOR -->
+  <div id="portraitEditor" class="portrait-editor hidden">
+
+    <div class="portrait-editor-heading">
+      <h3>Adjust your portrait</h3>
+      <p>Move, zoom or rotate your picture until it feels right.</p>
+    </div>
+
+    <div class="portrait-crop-stage">
+      <img
+        id="portraitCropImage"
+        alt="Portrait adjustment preview"
+      >
+    </div>
+
+    <!-- EDITOR CONTROLS -->
+    <div class="portrait-editor-controls">
+
+      <button
+        class="button button-secondary"
+        id="zoomPortraitOut"
+        type="button"
+      >
+        − Zoom
+      </button>
+
+      <button
+        class="button button-secondary"
+        id="zoomPortraitIn"
+        type="button"
+      >
+        + Zoom
+      </button>
+
+      <button
+        class="button button-secondary"
+        id="rotatePortraitLeft"
+        type="button"
+      >
+        ↶ Rotate
+      </button>
+
+      <button
+        class="button button-secondary"
+        id="rotatePortraitRight"
+        type="button"
+      >
+        ↷ Rotate
+      </button>
+
+      <button
+        class="button button-secondary"
+        id="resetPortraitCrop"
+        type="button"
+      >
+        Reset
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="form-actions">
+
+    <button
+      class="button button-primary"
+      id="savePortraitButton"
+      type="submit"
+      disabled
+    >
+      Save portrait
+    </button>
+
+    <button
+      class="button button-secondary"
+      id="cancelPortraitButton"
+      type="button"
+      hidden
+    >
+      Cancel
+    </button>
+
+  </div>
+
+</form>
       </section>
     </section>
   </main>
@@ -235,31 +339,36 @@
     }
 
     .sv-id-content {
-      display: grid;
-      grid-template-columns: 43% minmax(0, 1fr);
-      gap: 3%;
-      flex: 1;
-      min-height: 0;
-    }
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 30px;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+  padding: 0 10px;
+}
 
     /* PORTRAIT */
     .sv-id-photo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 0;
-      min-height: 0;
-      overflow: hidden;
-      border: 3px solid rgba(49, 35, 37, 0.75);
-      background: rgba(255, 250, 246, 0.7);
-    }
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 3px solid rgba(49, 35, 37, 0.75);
+  border-radius: 10px;
+  background: rgba(255, 250, 246, 0.7);
+  flex-shrink: 0;
+}
 
     .sv-id-photo img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
 
     .sv-photo-placeholder {
       padding: 10px;
@@ -351,12 +460,7 @@
         margin-bottom: 5%;
       }
 
-      .sv-id-content {
-        grid-template-columns: 1fr;
-        grid-template-rows: 48% minmax(0, 1fr);
-        gap: 4%;
-      }
-
+      
       .sv-id-photo {
         width: 100%;
         max-width: 210px;
