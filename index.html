@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,26 +13,25 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <span class="brand-star">✳</span>
+    <a class="brand" href="index.html" aria-label="StarVile home">
+      <span class="brand-star" aria-hidden="true">✳</span>
       <span>StarVile</span>
     </a>
 
-     <nav class="nav-links" aria-label="Main navigation">
-  <a class="active" href="index.html">Home</a>
-  <a href="register.html">Join StarVile</a>
-  <a href="registry.html">StarVile Directory</a>
-  <a href="guide.html">StarVile Guide</a>
-  <a href="login.html">Login</a>
-     </nav>
-
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="active" href="index.html" aria-current="page">Home</a>
+      <a href="register.html">Join StarVile</a>
+      <a href="registry.html">StarVile Directory</a>
+      <a href="guide.html">StarVile Guide</a>
+      <a href="login.html">Login</a>
+    </nav>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">✦ A WORLD WRITTEN IN THE STARS ✦</p>
-        <h1>A little place<br>among the <em>stars.</em></h1>
+        <h1 id="hero-title">A little place<br>among the <em>stars.</em></h1>
         <p class="hero-description">
           Welcome to StarVile — a small world of its own, built on
           imagination, belonging, and the people who call it home.
@@ -41,7 +39,7 @@
 
         <div class="hero-actions">
           <a class="button button-primary" href="register.html">
-            Find your place <span>↗</span>
+            Find your place <span aria-hidden="true">↗</span>
           </a>
           <a class="button button-secondary" href="registry.html">
             Meet the people
@@ -51,7 +49,7 @@
         <p class="hero-note">A place for dreamers, wanderers, and stars.</p>
       </div>
 
-      <div class="hero-art" aria-label="Decorative celestial artwork">
+      <div class="hero-art" role="img" aria-label="A celestial illustration with a central star surrounded by orbital rings">
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
         <div class="planet">✦</div>
@@ -63,10 +61,10 @@
       </div>
     </section>
 
-    <section class="welcome-section">
+    <section class="welcome-section" aria-labelledby="welcome-title">
       <div>
         <p class="eyebrow">YOUR PLACE IN OUR WORLD</p>
-        <h2>Every star has a place.</h2>
+        <h2 id="welcome-title">Every star has a place.</h2>
         <p class="muted">
           Find your place in StarVile, choose a city to call home,
           and become part of our little corner of the universe.
@@ -74,8 +72,8 @@
         </p>
       </div>
 
-      <div class="stat-card">
-        <span class="stat-symbol">✳</span>
+      <div class="stat-card" aria-label="StarVile citizen statistics">
+        <span class="stat-symbol" aria-hidden="true">✳</span>
         <div>
           <p class="stat-label">THE PEOPLE OF STARVILE</p>
           <p class="stat-number" id="activeCitizenCount">0</p>
@@ -84,52 +82,48 @@
       </div>
     </section>
 
-    <section class="city-section">
-     
-<section class="city-section">
-  <p class="eyebrow">FOUR CITIES, ONE WORLD</p>
-  <h2>Find your constellation.</h2>
+    <section class="city-section" aria-labelledby="cities-title">
+      <p class="eyebrow">FOUR CITIES, ONE WORLD</p>
+      <h2 id="cities-title">Find your constellation.</h2>
 
-  <div class="city-grid">
-    <a href="civitas.html" class="city-card city-link">
-      <span class="city-symbol">✧</span>
-      <h3>Civitas</h3>
-      <p>The heart of everyday life.</p>
-      <span class="city-code">CIV</span>
-    </a>
+      <div class="city-grid">
+        <a href="civitas.html" class="city-card city-link">
+          <span class="city-symbol" aria-hidden="true">✧</span>
+          <h3>Civitas</h3>
+          <p>The heart of everyday life.</p>
+          <span class="city-code">CIV</span>
+        </a>
 
-    <a href="lyra.html" class="city-card city-link">
-      <span class="city-symbol">☾</span>
-      <h3>Lyra</h3>
-      <p>A melody beneath the stars.</p>
-      <span class="city-code">LYR</span>
-    </a>
+        <a href="lyra.html" class="city-card city-link">
+          <span class="city-symbol" aria-hidden="true">☾</span>
+          <h3>Lyra</h3>
+          <p>A melody beneath the stars.</p>
+          <span class="city-code">LYR</span>
+        </a>
 
-    <a href="vesper.html" class="city-card city-link">
-      <span class="city-symbol">✦</span>
-      <h3>Vesper</h3>
-      <p>Where twilight finds a home.</p>
-      <span class="city-code">VES</span>
-    </a>
+        <a href="vesper.html" class="city-card city-link">
+          <span class="city-symbol" aria-hidden="true">✦</span>
+          <h3>Vesper</h3>
+          <p>Where twilight finds a home.</p>
+          <span class="city-code">VES</span>
+        </a>
 
-    <a href="solace.html" class="city-card city-link">
-      <span class="city-symbol">☼</span>
-      <h3>Solace</h3>
-      <p>A little warmth, always.</p>
-      <span class="city-code">SOL</span>
-    </a>
-  </div>
+        <a href="solace.html" class="city-card city-link">
+          <span class="city-symbol" aria-hidden="true">☼</span>
+          <h3>Solace</h3>
+          <p>A little warmth, always.</p>
+          <span class="city-code">SOL</span>
+        </a>
+      </div>
 
-  <p class="central-note">
-    ✦ Central Plaza is the heart of StarVile's administration.
-  </p>
-</section>
-
+      <p class="central-note">
+        ✦ Central Plaza is the heart of StarVile's administration.
+      </p>
     </section>
 
-    <section class="closing-section">
+    <section class="closing-section" aria-labelledby="closing-title">
       <p class="eyebrow">THE UNIVERSE HAS ROOM FOR YOU</p>
-      <h2>There's a place for you here.</h2>
+      <h2 id="closing-title">There's a place for you here.</h2>
       <a class="button button-primary" href="register.html">
         Find your place in StarVile ↗
       </a>
