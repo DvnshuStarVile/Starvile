@@ -115,38 +115,70 @@
       This is your space to speak.
     </p>
 
-    <section class="confession-panel" aria-labelledby="writeHeading">
-      <h2 id="writeHeading">Add your star</h2>
+<div class="composer-toolbar">
+  <div>
+    <h2>Share a thought</h2>
+    <p class="confession-muted">Every star adds to our sky.</p>
+  </div>
 
-      <form id="confessionForm">
-        <label for="confessionBody">What's on your mind?</label>
+  <button
+    type="button"
+    id="toggleComposer"
+    class="composer-toggle"
+    aria-expanded="false"
+    aria-controls="composerPanel"
+  >
+    <span aria-hidden="true">＋</span> Cast a star
+  </button>
+</div>
 
-        <textarea
-          id="confessionBody"
-          name="body"
-          maxlength="280"
-          placeholder="Write something..."
-          required
-        ></textarea>
+<section
+  class="confession-panel composer-panel"
+  id="composerPanel"
+  aria-labelledby="writeHeading"
+  hidden
+>
+  <div class="composer-panel-heading">
+    <h2 id="writeHeading">Add your star ✦</h2>
 
-        <div class="confession-options">
-          <span id="characterCount" class="confession-muted">
-            0 / 280
-          </span>
+    <button
+      type="button"
+      id="closeComposer"
+      class="composer-close"
+      aria-label="Close composer"
+    >
+      ×
+    </button>
+  </div>
 
-          <label>
-            <input type="checkbox" id="confessionAnonymous">
-            Post anonymously
-          </label>
-        </div>
+  <form id="confessionForm">
+    <label for="confessionBody">What's on your mind?</label>
 
-        <button type="submit" id="confessionSubmit">
-         Cast your star ✦
-        </button>
+    <textarea
+      id="confessionBody"
+      name="body"
+      maxlength="280"
+      placeholder="Write something..."
+      required
+    ></textarea>
 
-        <p id="confessionMessage" role="status" aria-live="polite"></p>
-      </form>
-    </section>
+    <div class="confession-options">
+      <span id="characterCount" class="confession-muted">0 / 280</span>
+
+      <label>
+        <input type="checkbox" id="confessionAnonymous">
+        Post anonymously
+      </label>
+    </div>
+
+    <button type="submit" id="confessionSubmit">
+      Cast your star ✦
+    </button>
+
+    <p id="confessionMessage" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
 
     <section aria-labelledby="feedHeading">
       <h2 id="feedHeading">Stars in the Constellation</h2>
